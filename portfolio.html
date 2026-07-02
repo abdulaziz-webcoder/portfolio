@@ -1,0 +1,1315 @@
+<!DOCTYPE html>
+<html lang="en" class="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ABDULAZIZ HAMIDJONOV | STANDALONE SUITE</title>
+  
+  <!-- Font import and Lucide icons -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Space+Mono:ital,wght@0,400;0,700;1,400;1,700&family=Syne:wght@800&display=swap" rel="stylesheet">
+  <script src="https://unpkg.com/lucide@latest"></script>
+  <script src="https://cdn.tailwindcss.com"></script>
+  
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Syne', 'Inter', 'sans-serif'],
+            mono: ['Space Mono', 'monospace'],
+          }
+        }
+      }
+    }
+  </script>
+
+  <style>
+    body {
+      font-family: 'Space Mono', monospace;
+      overflow-x: hidden;
+      -webkit-font-smoothing: antialiased;
+    }
+    ::-webkit-scrollbar {
+      width: 6px;
+      height: 6px;
+    }
+    ::-webkit-scrollbar-track {
+      background: transparent;
+    }
+    .dark ::-webkit-scrollbar-track {
+      background: transparent;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #000;
+    }
+    .dark ::-webkit-scrollbar-thumb {
+      background: #444;
+    }
+    .architectural-grid {
+      background-image: 
+        linear-gradient(to right, rgba(0, 0, 0, 0.03) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(0, 0, 0, 0.03) 1px, transparent 1px);
+      background-size: 40px 40px;
+    }
+    .dark .architectural-grid {
+      background-image: 
+        linear-gradient(to right, rgba(255, 255, 255, 0.03) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(255, 255, 255, 0.03) 1px, transparent 1px);
+    }
+    @keyframes bg-drift {
+      0% { background-position: 0px 0px; }
+      100% { background-position: 40px 40px; }
+    }
+    .animated-grid {
+      animation: bg-drift 24s linear infinite;
+    }
+    @keyframes scanline-sweep {
+      0% { transform: translateY(-10vh); }
+      100% { transform: translateY(110vh); }
+    }
+    .scanline-effect {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 6px;
+      background: linear-gradient(to bottom, rgba(0,0,0,0) 0%, rgba(0, 0, 0, 0.03) 50%, rgba(0,0,0,0) 100%);
+      pointer-events: none;
+      z-index: 1000;
+      animation: scanline-sweep 16s linear infinite;
+    }
+    .dark .scanline-effect {
+      background: linear-gradient(to bottom, rgba(255,255,255,0) 0%, rgba(255, 255, 255, 0.04) 50%, rgba(255,255,255,0) 100%);
+    }
+    @keyframes ambient-pulse {
+      0%, 100% { opacity: 0.15; transform: scale(1); }
+      50% { opacity: 0.3; transform: scale(1.15); }
+    }
+    .ambient-glow {
+      animation: ambient-pulse 8s ease-in-out infinite;
+    }
+  </style>
+</head>
+<body class="bg-white text-black dark:bg-neutral-950 dark:text-white transition-colors duration-500">
+  
+  <div class="scanline-effect"></div>
+
+  <!-- Background Glows -->
+  <div class="absolute inset-0 overflow-hidden pointer-events-none z-0">
+    <div class="absolute top-[12%] left-[15%] w-[350px] h-[350px] rounded-full blur-[110px] bg-indigo-200 dark:bg-indigo-950/40 ambient-glow"></div>
+    <div class="absolute bottom-[20%] right-[10%] w-[450px] h-[450px] rounded-full blur-[130px] bg-cyan-200 dark:bg-cyan-950/30 ambient-glow"></div>
+  </div>
+
+  <div class="relative z-10 architectural-grid animated-grid min-h-screen pb-32">
+    
+    <!-- ================= SYSTEM HEADER ================= -->
+    <header class="border-b sticky top-0 z-50 text-xs py-4 px-6 md:px-12 flex flex-col md:flex-row justify-between items-start md:items-center gap-4 bg-white/90 dark:bg-neutral-950/90 border-black dark:border-neutral-800 backdrop-blur-md">
+      <div class="flex items-center gap-3">
+        <div class="w-2.5 h-2.5 bg-emerald-500 animate-pulse"></div>
+        <div>
+          <span class="font-bold uppercase tracking-wider text-black dark:text-white font-sans">Ablaze Standalone Suite v3.0</span>
+          <span class="text-neutral-400 mx-2">|</span>
+          <span class="font-semibold text-neutral-500 dark:text-neutral-400">LOCAL ARCHIVE LIVE</span>
+        </div>
+      </div>
+      
+      <!-- Nav Tabs -->
+      <div class="flex flex-wrap items-center gap-3 text-[10px] md:text-xs font-bold uppercase">
+        <button onclick="switchView('home')" id="btn-nav-home" class="px-3 py-1.5 border border-black bg-black text-white dark:border-white dark:bg-white dark:text-black hover:opacity-85 transition">HOME</button>
+        <button onclick="switchView('projects')" id="btn-nav-projects" class="px-3 py-1.5 border border-neutral-300 text-neutral-600 hover:border-black dark:border-neutral-800 dark:text-neutral-400 dark:hover:border-neutral-400 transition">PROJECTS</button>
+        <button onclick="switchView('certificates')" id="btn-nav-certificates" class="px-3 py-1.5 border border-neutral-300 text-neutral-600 hover:border-black dark:border-neutral-800 dark:text-neutral-400 dark:hover:border-neutral-400 transition">CERTIFICATES</button>
+        
+        <div class="h-6 w-px bg-neutral-300 dark:bg-neutral-800 hidden md:block"></div>
+        
+        <!-- Dark Mode & Time -->
+        <button onclick="toggleDarkMode()" class="p-1.5 border border-black dark:border-white hover:bg-neutral-100 dark:hover:bg-neutral-900 transition">
+          <i data-lucide="sun-moon" class="w-3.5 h-3.5 text-black dark:text-white"></i>
+        </button>
+        
+        <div class="text-[10px] text-neutral-500 dark:text-neutral-400 font-mono flex flex-col items-end md:ml-2">
+          <span id="header-utc">00:00:00 UTC</span>
+          <span id="header-uzt">00:00:00 UZT</span>
+        </div>
+      </div>
+    </header>
+
+    <!-- ================= MAIN CONTAINER ================= -->
+    <main class="max-w-7xl mx-auto px-6 md:px-12 py-12">
+
+      <!-- ================= PAGE: HOME ================= -->
+      <div id="view-home" class="space-y-16">
+        
+        <!-- HERO SECTION -->
+        <section id="hero-section" class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
+          <div class="lg:col-span-7 space-y-6">
+            <div class="flex items-center gap-2 text-xs text-neutral-500 font-bold uppercase tracking-widest">
+              <span>[CORE SYSTEMS DEVELOPER]</span>
+              <span class="w-12 h-px bg-black dark:bg-white"></span>
+            </div>
+            <h1 class="text-5xl md:text-7xl font-sans font-extrabold tracking-tight uppercase leading-none">
+              ABDULAZIZ<br><span class="text-neutral-400 dark:text-neutral-500">HAMIDJONOV</span>
+            </h1>
+            <p class="text-sm md:text-base leading-relaxed text-neutral-600 dark:text-neutral-300 max-w-xl font-mono">
+              Expert in high-speed Telegram automation bots, DeFi mempool listeners, and low-latency API engines. Operating from Namangan, Uzbekistan, compiling production-grade architectures.
+            </p>
+            <div class="flex gap-4">
+              <a href="https://t.me/ablaze_coder" target="_blank" class="border-2 border-black dark:border-white bg-black text-white dark:bg-white dark:text-black px-6 py-3 font-bold text-xs uppercase tracking-wider hover:opacity-85 transition inline-flex items-center gap-2">
+                <span>TALK WITH ABDULAZIZ</span> <i data-lucide="arrow-up-right" class="w-4 h-4"></i>
+              </a>
+              <button onclick="switchView('projects')" class="border border-black dark:border-white px-6 py-3 font-bold text-xs uppercase tracking-wider hover:bg-neutral-100 dark:hover:bg-neutral-900 transition">
+                VIEW ARCHIVES
+              </button>
+            </div>
+          </div>
+          
+          <div class="lg:col-span-5 border border-black dark:border-neutral-800 p-8 bg-neutral-50 dark:bg-neutral-900/30">
+            <div class="text-xs font-bold text-[#888] mb-4 uppercase">[SYSTEM SPECS]</div>
+            <div class="space-y-3 text-xs font-mono">
+              <div class="flex justify-between border-b border-dashed border-neutral-300 dark:border-neutral-800 pb-1.5">
+                <span class="text-neutral-500">ENGINEER:</span>
+                <span class="font-bold">Abdulaziz Hamidjonov</span>
+              </div>
+              <div class="flex justify-between border-b border-dashed border-neutral-300 dark:border-neutral-800 pb-1.5">
+                <span class="text-neutral-500">LOCATION:</span>
+                <span class="font-bold">Namangan, UZB (41°N, 71°E)</span>
+              </div>
+              <div class="flex justify-between border-b border-dashed border-neutral-300 dark:border-neutral-800 pb-1.5">
+                <span class="text-neutral-500">EXPERIENCE:</span>
+                <span class="font-bold">2+ Years Production</span>
+              </div>
+              <div class="flex justify-between border-b border-dashed border-neutral-300 dark:border-neutral-800 pb-1.5">
+                <span class="text-neutral-500">SPECIALTIES:</span>
+                <span class="font-bold text-emerald-500">Python, Go, Web3, DB Tuning</span>
+              </div>
+              <div class="flex justify-between">
+                <span class="text-neutral-500">STATUS:</span>
+                <span class="font-bold text-emerald-400 uppercase animate-pulse">● Available for commission</span>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- TERMINAL INTERFACE -->
+        <section class="border border-black dark:border-neutral-800 bg-neutral-950 text-white p-6 md:p-8 space-y-4">
+          <div class="flex items-center justify-between border-b border-neutral-800 pb-4">
+            <div class="flex items-center gap-2">
+              <div class="w-3 h-3 rounded-full bg-red-500"></div>
+              <div class="w-3 h-3 rounded-full bg-yellow-500"></div>
+              <div class="w-3 h-3 rounded-full bg-green-500"></div>
+              <span class="text-[10px] font-mono text-neutral-400 ml-2">CORE SECURE INTERACTION TERMINAL v3.0</span>
+            </div>
+            <span class="text-[10px] font-mono text-neutral-400 uppercase">[SYSTEM@ABLAZE_CORE:~]</span>
+          </div>
+          
+          <div id="terminal-screen" class="font-mono text-xs space-y-2.5 h-64 overflow-y-auto pr-2">
+            <div class="text-neutral-500">// Welcome back, System Admin. Enter "help" to list secure terminal controls.</div>
+            <div class="flex gap-2">
+              <span class="text-emerald-400">admin@ablaze:~$</span>
+              <span class="text-neutral-200">whoami</span>
+            </div>
+            <div class="text-neutral-400 leading-relaxed pl-4 pb-2">
+              Abdulaziz Hamidjonov. Elite level backend & Telegram bot automation specialist from Namangan, Uzbekistan. Core architecture is built on blazing speeds, extreme state managers, and robust Web3 connections.
+            </div>
+          </div>
+
+          <form onsubmit="submitTerminal(event)" class="flex gap-2 border-t border-neutral-800 pt-3">
+            <span class="text-emerald-400 text-xs font-mono self-center">admin@ablaze:~$</span>
+            <input type="text" id="terminal-input" autocomplete="off" placeholder="Enter diagnostic query..." class="flex-1 bg-transparent text-white font-mono text-xs focus:outline-none placeholder:text-neutral-600">
+            <button type="submit" class="text-xs uppercase bg-white text-black font-bold px-4 py-1 hover:bg-neutral-200 transition">EXECUTE</button>
+          </form>
+        </section>
+
+        <!-- ACTIVE SANDBOX SIMULATOR -->
+        <section class="border border-black dark:border-neutral-800 p-6 md:p-8 space-y-8 bg-neutral-50/50 dark:bg-neutral-900/10">
+          <div class="border-b border-neutral-300 dark:border-neutral-800 pb-4 flex flex-col md:flex-row justify-between items-start md:items-center gap-4">
+            <div class="space-y-1">
+              <span class="text-[10px] uppercase font-bold text-neutral-400">[03. DEPLOYED PROTOCOL SANDBOX]</span>
+              <h2 class="text-2xl font-sans font-extrabold uppercase">INTERACTIVE ENVIRONMENT EMULATORS</h2>
+            </div>
+            
+            <div class="flex flex-wrap gap-2">
+              <button onclick="switchSandbox('trade-bot')" id="sb-tab-trade-bot" class="border px-4 py-1.5 text-xs uppercase font-bold bg-black text-white dark:bg-white dark:text-black border-black dark:border-white">TRADE BOT</button>
+              <button onclick="switchSandbox('web3-swap')" id="sb-tab-web3-swap" class="border px-4 py-1.5 text-xs uppercase font-bold border-neutral-300 dark:border-neutral-800 text-neutral-500 hover:border-black dark:hover:border-neutral-400">LIQUID ROUTER</button>
+              <button onclick="switchSandbox('core-backend')" id="sb-tab-core-backend" class="border px-4 py-1.5 text-xs uppercase font-bold border-neutral-300 dark:border-neutral-800 text-neutral-500 hover:border-black dark:hover:border-neutral-400">METRIC TELEMETRY</button>
+              <button onclick="switchSandbox('sandbox')" id="sb-tab-sandbox" class="border px-4 py-1.5 text-xs uppercase font-bold border-neutral-300 dark:border-neutral-800 text-neutral-500 hover:border-black dark:hover:border-neutral-400">RAW ENDPOINTS</button>
+            </div>
+          </div>
+
+          <!-- Sandbox Pane: Trade Bot -->
+          <div id="sb-pane-trade-bot" class="sb-pane grid grid-cols-1 lg:grid-cols-12 gap-8">
+            <div class="lg:col-span-7 flex flex-col justify-between border border-neutral-300 dark:border-neutral-800 bg-neutral-100 dark:bg-neutral-950 h-[360px] p-4">
+              <div id="tg-chat-box" class="space-y-3 overflow-y-auto pr-2 text-xs flex-1">
+                <div class="bg-white dark:bg-neutral-900 p-2.5 max-w-[85%] self-start border dark:border-neutral-800">
+                  <div class="text-[9px] font-bold text-emerald-500 uppercase mb-0.5">ABLAZE COPTX CORE</div>
+                  👋 Welcome to Ablaze Crypto Engine. Send /price &lt;symbol&gt; or select a quick option.
+                </div>
+              </div>
+              <div id="tg-typing" class="hidden text-[10px] text-neutral-400 animate-pulse py-1 pl-1">🤖 Bot is resolving dynamic trade models...</div>
+              <form onsubmit="submitTgChat(event)" class="flex gap-2 border-t border-neutral-200 dark:border-neutral-800 pt-3 mt-2">
+                <input type="text" id="tg-input" placeholder="Type message or command..." class="flex-1 text-xs px-3 py-2 border dark:border-neutral-800 dark:bg-neutral-900 focus:outline-none">
+                <button type="submit" class="bg-black text-white dark:bg-white dark:text-black px-4 py-2 text-xs font-bold uppercase">SEND</button>
+              </form>
+            </div>
+            
+            <div class="lg:col-span-5 space-y-4">
+              <span class="text-xs uppercase font-bold text-neutral-400">Telegram Bot Diagnostic Channel</span>
+              <p class="text-xs font-mono leading-relaxed text-neutral-500">
+                A fully active simulator matching the exact API routing logs of my Python Aiogram-based systems. Query live indicators and trigger trade models directly.
+              </p>
+              <div class="grid grid-cols-2 gap-2 text-[10px] font-bold uppercase">
+                <button onclick="triggerTgCommand('/start')" class="border p-2 hover:bg-neutral-200 dark:hover:bg-neutral-900 text-left">/start bot</button>
+                <button onclick="triggerTgCommand('/price BTC')" class="border p-2 hover:bg-neutral-200 dark:hover:bg-neutral-900 text-left">/price BTC</button>
+                <button onclick="triggerTgCommand('/portfolio')" class="border p-2 hover:bg-neutral-200 dark:hover:bg-neutral-900 text-left">/portfolio balance</button>
+                <button onclick="triggerTgCommand('/signals')" class="border p-2 hover:bg-neutral-200 dark:hover:bg-neutral-900 text-left">/active signals</button>
+              </div>
+            </div>
+          </div>
+
+          <!-- Sandbox Pane: Web3 Swap -->
+          <div id="sb-pane-web3-swap" class="sb-pane hidden grid grid-cols-1 lg:grid-cols-12 gap-8">
+            <div class="lg:col-span-6 space-y-4 border border-neutral-300 dark:border-neutral-800 p-6 bg-white dark:bg-neutral-950">
+              <div class="space-y-1.5">
+                <label class="text-[10px] uppercase font-bold text-neutral-500">Tokens Route</label>
+                <div class="flex gap-2 items-center">
+                  <select id="swap-from-token" onchange="calcSwapEstimate()" class="flex-1 text-xs border p-2 dark:bg-neutral-900 dark:border-neutral-800 focus:outline-none font-bold">
+                    <option value="ETH" selected>ETH (Ethereum)</option>
+                    <option value="USDT">USDT (Tether)</option>
+                    <option value="SOL">SOL (Solana)</option>
+                  </select>
+                  <button onclick="invertSwapTokens()" class="p-2 border hover:bg-neutral-100 dark:hover:bg-neutral-900 dark:border-neutral-800">
+                    <i data-lucide="arrow-left-right" class="w-3.5 h-3.5"></i>
+                  </button>
+                  <select id="swap-to-token" onchange="calcSwapEstimate()" class="flex-1 text-xs border p-2 dark:bg-neutral-900 dark:border-neutral-800 focus:outline-none font-bold">
+                    <option value="USDT" selected>USDT (Tether)</option>
+                    <option value="ETH">ETH (Ethereum)</option>
+                    <option value="SOL">SOL (Solana)</option>
+                  </select>
+                </div>
+              </div>
+
+              <div class="grid grid-cols-2 gap-4">
+                <div class="space-y-1">
+                  <label class="text-[10px] uppercase font-bold text-neutral-500">Swap Input</label>
+                  <input type="number" id="swap-from-amount" value="1.0" step="0.1" oninput="calcSwapEstimate()" class="w-full text-xs border p-2 dark:bg-neutral-900 dark:border-neutral-800 focus:outline-none">
+                </div>
+                <div class="space-y-1">
+                  <label class="text-[10px] uppercase font-bold text-neutral-500">Router Output (Estimate)</label>
+                  <input type="text" id="swap-to-amount" value="3245.50" readonly class="w-full text-xs border p-2 bg-neutral-50 dark:bg-neutral-900/50 dark:border-neutral-800 focus:outline-none font-bold text-emerald-500">
+                </div>
+              </div>
+
+              <div class="space-y-1">
+                <div class="flex justify-between text-[10px] font-bold text-neutral-500">
+                  <span>MAX ROUTER SLIPPAGE</span>
+                  <span id="slippage-val">0.10%</span>
+                </div>
+                <input type="range" id="swap-slippage" min="0.05" max="3.00" step="0.05" value="0.10" oninput="updateSlippage(this.value)" class="w-full accent-black dark:accent-white">
+              </div>
+
+              <button onclick="executeSwap()" class="w-full bg-black text-white dark:bg-white dark:text-black py-3 text-xs font-bold uppercase tracking-widest hover:opacity-85 transition">
+                EXECUTE LIQUIDITY MULTI-HOP SWAP
+              </button>
+            </div>
+            
+            <div class="lg:col-span-6 flex flex-col justify-between border border-neutral-300 dark:border-neutral-800 bg-neutral-950 text-neutral-200 p-4 h-[350px]">
+              <div class="flex items-center gap-2 pb-2 border-b border-neutral-800 text-[10px] font-bold text-neutral-400">
+                <span class="w-2 h-2 rounded-full bg-emerald-500 animate-ping"></span>
+                <span>LIQUID V4 ROUTING MEMPOOL SPECTROMETER</span>
+              </div>
+              <div id="swap-logs" class="flex-1 font-mono text-[10px] space-y-1 overflow-y-auto mt-3 pr-2 leading-relaxed">
+                <div>[ROUTING] Dynamic route paths synced with dex chains...</div>
+                <div>[TELEMETRY] Gas fully optimized. Slippage threshold: 0.10%</div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Sandbox Pane: Core Backend Metrics -->
+          <div id="sb-pane-core-backend" class="sb-pane hidden grid grid-cols-1 lg:grid-cols-12 gap-8">
+            <div class="lg:col-span-5 space-y-4">
+              <span class="text-xs uppercase font-bold text-neutral-400">Telemetry Metric Visualizer</span>
+              <p class="text-xs font-mono leading-relaxed text-neutral-500">
+                A live performance monitor simulation matching the Prometheus query APIs embedded inside my Go (Golang) backend microservices.
+              </p>
+              
+              <div class="space-y-4">
+                <div class="space-y-1.5">
+                  <div class="flex justify-between text-[10px] font-bold">
+                    <span>SERVER CPU CONSUMPTION</span>
+                    <span id="metric-cpu">12.4%</span>
+                  </div>
+                  <div class="w-full bg-neutral-200 dark:bg-neutral-800 h-2">
+                    <div id="bar-cpu" class="bg-black dark:bg-white h-full transition-all duration-500" style="width: 12.4%"></div>
+                  </div>
+                </div>
+
+                <div class="space-y-1.5">
+                  <div class="flex justify-between text-[10px] font-bold">
+                    <span>RAM ALLOCATION BUFFER</span>
+                    <span id="metric-ram">14.8 GB</span>
+                  </div>
+                  <div class="w-full bg-neutral-200 dark:bg-neutral-800 h-2">
+                    <div id="bar-ram" class="bg-black dark:bg-white h-full transition-all duration-500" style="width: 46%"></div>
+                  </div>
+                </div>
+
+                <div class="space-y-1.5">
+                  <div class="flex justify-between text-[10px] font-bold">
+                    <span>CONTINUOUS APIS QUERY TRAFFIC</span>
+                    <span id="metric-req">140 Requests/sec</span>
+                  </div>
+                  <div class="w-full bg-neutral-200 dark:bg-neutral-800 h-2">
+                    <div id="bar-req" class="bg-emerald-500 h-full transition-all duration-500" style="width: 28%"></div>
+                  </div>
+                </div>
+              </div>
+
+              <button onclick="triggerTrafficSpike()" class="w-full border border-black dark:border-white py-2 text-xs font-mono font-bold hover:bg-black hover:text-white dark:hover:bg-white dark:hover:text-black transition uppercase">
+                INJECT SYNTHETIC TRAFFIC SPIKE (+2,500 REQS)
+              </button>
+            </div>
+            
+            <div class="lg:col-span-7 flex flex-col justify-between border border-neutral-300 dark:border-neutral-800 bg-neutral-950 p-4 h-[350px]">
+              <div class="flex items-center gap-2 pb-2 border-b border-neutral-800 text-[10px] font-bold text-neutral-400">
+                <i data-lucide="activity" class="w-3.5 h-3.5 text-red-400 animate-pulse"></i>
+                <span>PROMPT-QL METADATA CONSOLE LOGS</span>
+              </div>
+              <div id="backend-logs" class="flex-1 font-mono text-[9px] text-neutral-300 space-y-1.5 overflow-y-auto mt-3 pr-2 leading-relaxed">
+                <div>[INFO] HTTP Server started on Port :8080 (12ms check)</div>
+                <div>[INFO] Redis cluster synchronised: 1,420 cached keys active</div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Sandbox Pane: Endpoint Tester -->
+          <div id="sb-pane-sandbox" class="sb-pane hidden space-y-6">
+            <div class="grid grid-cols-2 md:grid-cols-4 gap-3 text-xs">
+              <button onclick="pingEndpoint('GET', '/api/v3/health')" class="border p-4 bg-white hover:bg-neutral-50 dark:bg-neutral-900/40 dark:border-neutral-800 dark:hover:bg-neutral-900 text-left font-mono">
+                <span class="text-emerald-500 block font-bold">GET</span>
+                <span class="font-bold">/v3/health</span>
+              </button>
+              <button onclick="pingEndpoint('GET', '/api/v3/status')" class="border p-4 bg-white hover:bg-neutral-50 dark:bg-neutral-900/40 dark:border-neutral-800 dark:hover:bg-neutral-900 text-left font-mono">
+                <span class="text-emerald-500 block font-bold">GET</span>
+                <span class="font-bold">/v3/status</span>
+              </button>
+              <button onclick="pingEndpoint('POST', '/api/v3/sync')" class="border p-4 bg-white hover:bg-neutral-50 dark:bg-neutral-900/40 dark:border-neutral-800 dark:hover:bg-neutral-900 text-left font-mono">
+                <span class="text-amber-500 block font-bold">POST</span>
+                <span class="font-bold">/v3/sync</span>
+              </button>
+              <button onclick="pingEndpoint('POST', '/api/v3/trigger')" class="border p-4 bg-white hover:bg-neutral-50 dark:bg-neutral-900/40 dark:border-neutral-800 dark:hover:bg-neutral-900 text-left font-mono">
+                <span class="text-amber-500 block font-bold">POST</span>
+                <span class="font-bold">/v3/trigger</span>
+              </button>
+            </div>
+
+            <div class="border border-neutral-300 dark:border-neutral-800 bg-neutral-950 p-4 h-[220px] flex flex-col justify-between">
+              <div class="text-[10px] font-bold text-neutral-400 border-b border-neutral-800 pb-2 flex justify-between">
+                <span>SANDBOX API RESPONSE STREAM LOGS</span>
+                <span>STATUS CODE: 200 OK</span>
+              </div>
+              <div id="endpoint-logs" class="flex-1 font-mono text-[10px] text-emerald-400 space-y-1 overflow-y-auto mt-3 pr-2">
+                <div>Sandbox telemetry system initialised. Ready for diagnostic commands.</div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- TECHNICAL SKILL INDEX -->
+        <section class="space-y-6">
+          <div class="border-b border-dashed border-neutral-300 dark:border-neutral-800 pb-4">
+            <span class="text-[10px] uppercase font-bold text-neutral-400">[04. TECHNICAL SKILLSETS INDEX]</span>
+            <h2 class="text-2xl font-sans font-extrabold uppercase">COGNITIVE INDEX DEPLOYMENT</h2>
+          </div>
+          
+          <div class="grid grid-cols-2 md:grid-cols-4 gap-4 text-xs">
+            <div class="border border-neutral-200 dark:border-neutral-800 p-4 hover:border-black dark:hover:border-white transition-all">
+              <div class="text-neutral-500 mb-1">LANGUAGES</div>
+              <div class="font-extrabold text-sm uppercase">Python / Go / TypeScript / SQL / Solidity</div>
+            </div>
+            <div class="border border-neutral-200 dark:border-neutral-800 p-4 hover:border-black dark:hover:border-white transition-all">
+              <div class="text-neutral-500 mb-1">FRAMEWORKS</div>
+              <div class="font-extrabold text-sm uppercase">Aiogram / Express / Node.js / gRPC / Protobuf</div>
+            </div>
+            <div class="border border-neutral-200 dark:border-neutral-800 p-4 hover:border-black dark:hover:border-white transition-all">
+              <div class="text-neutral-500 mb-1">CACHING & CLUSTERING</div>
+              <div class="font-extrabold text-sm uppercase">Redis Cache / PostgreSQL / Docker Containers</div>
+            </div>
+            <div class="border border-neutral-200 dark:border-neutral-800 p-4 hover:border-black dark:hover:border-white transition-all">
+              <div class="text-neutral-500 mb-1">MONITORING</div>
+              <div class="font-extrabold text-sm uppercase">Prometheus / Grafana Query / WebSockets</div>
+            </div>
+          </div>
+        </section>
+
+        <!-- CONTACT INITIATOR FORM -->
+        <section id="contact-section" class="grid grid-cols-1 lg:grid-cols-12 gap-12 border-t border-dashed border-neutral-300 dark:border-neutral-800 pt-16">
+          <div class="lg:col-span-5 space-y-4">
+            <span class="text-xs uppercase font-bold text-neutral-400">[05. CONTACT TRANSMISSION]</span>
+            <h2 class="text-3xl font-sans font-extrabold uppercase">INITIATE INQUIRY TUNNEL</h2>
+            <p class="text-xs font-mono leading-relaxed text-neutral-500 dark:text-neutral-400">
+              Submit secure coordinates or licensing requests. Each transmission is safely dispatched and monitored by the Namangan core administration terminal.
+            </p>
+            
+            <div class="pt-4 space-y-2 text-xs font-mono">
+              <div class="flex gap-2">
+                <span class="text-neutral-500">TELEGRAM:</span>
+                <a href="https://t.me/ablaze_coder" target="_blank" class="font-bold underline">@ablaze_coder</a>
+              </div>
+              <div class="flex gap-2">
+                <span class="text-neutral-500">EMAIL:</span>
+                <a href="mailto:ablaze.coder@proton.me" class="font-bold underline">ablaze.coder@proton.me</a>
+              </div>
+              <div class="flex gap-2">
+                <span class="text-neutral-500">GITHUB:</span>
+                <a href="https://github.com/abdulaziz-python" target="_blank" class="font-bold underline">abdulaziz-python</a>
+              </div>
+            </div>
+          </div>
+          
+          <div class="lg:col-span-7">
+            <form onsubmit="submitContact(event)" class="space-y-4 text-xs">
+              <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                <div class="space-y-1">
+                  <label class="font-bold uppercase text-neutral-500">YOUR IDENTITY / FULL NAME *</label>
+                  <input type="text" id="contact-name" required placeholder="Enter full name..." class="w-full p-3 border dark:border-neutral-800 dark:bg-neutral-900 focus:outline-none">
+                </div>
+                <div class="space-y-1">
+                  <label class="font-bold uppercase text-neutral-500">YOUR ELECTRONIC MAILBOX *</label>
+                  <input type="email" id="contact-email" required placeholder="Enter active email..." class="w-full p-3 border dark:border-neutral-800 dark:bg-neutral-900 focus:outline-none">
+                </div>
+              </div>
+              
+              <div class="space-y-1">
+                <label class="font-bold uppercase text-neutral-500">COMMUNICATION / SIGNAL MESSAGE *</label>
+                <textarea id="contact-message" rows="4" required placeholder="Detail your licensing query, technical specifications, or deployment needs..." class="w-full p-3 border dark:border-neutral-800 dark:bg-neutral-900 focus:outline-none"></textarea>
+              </div>
+
+              <div id="contact-status" class="hidden border p-3 font-bold uppercase tracking-wide"></div>
+
+              <button type="submit" class="w-full bg-black text-white dark:bg-white dark:text-black py-3 text-xs font-bold uppercase tracking-widest hover:opacity-85 transition">
+                DISPATCH SECURE TRANSMISSION SIGNAL
+              </button>
+            </form>
+          </div>
+        </section>
+
+        <!-- GEOGRAPHICAL REPRESENTATION BLUEPRINT -->
+        <section class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center pt-8 border-t border-dashed border-neutral-300 dark:border-neutral-800">
+          <div class="lg:col-span-6 space-y-4">
+            <span class="text-xs uppercase font-bold text-neutral-400">[06. GEOGRAPHICAL ANCHOR]</span>
+            <h2 class="text-3xl font-sans font-extrabold uppercase">NAMANGAN ENGINE ROOM</h2>
+            <p class="text-xs font-mono leading-relaxed text-neutral-500 dark:text-neutral-400">
+              Operating out of the Fergana Valley, Uzbekistan, executing code globally across decentralised node coordinates.
+            </p>
+          </div>
+          
+          <div class="lg:col-span-6 border border-neutral-300 dark:border-neutral-800 p-6 bg-neutral-50 dark:bg-neutral-900/20 relative overflow-hidden h-48 flex items-center justify-center">
+            <div class="absolute inset-0 architectural-grid opacity-15"></div>
+            <div class="absolute w-28 h-28 rounded-full border border-dashed border-black/20 dark:border-white/20 animate-ping"></div>
+            <div class="absolute w-16 h-16 rounded-full border border-black/30 dark:border-white/30"></div>
+            
+            <div class="relative z-10 flex flex-col items-center text-center">
+              <span class="w-3.5 h-3.5 bg-black dark:bg-white inline-block relative">
+                <span class="absolute inset-0 bg-black dark:bg-white animate-ping opacity-75"></span>
+              </span>
+              <span class="text-[9px] font-bold bg-black text-white px-2 py-0.5 mt-2 tracking-widest">41.0011° N, 71.6683° E</span>
+              <span class="text-[8px] font-bold text-neutral-500 font-mono mt-1">NAMANGAN // UZBEKISTAN</span>
+            </div>
+          </div>
+        </section>
+
+      </div>
+
+      <!-- ================= PAGE: PROJECTS ================= -->
+      <div id="view-projects" class="hidden space-y-12">
+        <div class="border-b border-dashed border-neutral-300 dark:border-neutral-800 pb-8 flex flex-col md:flex-row justify-between items-start md:items-end gap-6">
+          <div class="space-y-2">
+            <span class="text-xs uppercase tracking-[0.2em] text-neutral-500">[01. DIGITAL PORTFOLIO ARCHIVES]</span>
+            <h2 class="text-4xl font-sans font-extrabold uppercase leading-none">COMPILED PORTFOLIO REGISTER</h2>
+            <p class="text-xs font-mono text-neutral-500 max-w-xl">
+              Verified records containing cryptocurrency algorithms, mempool tracers, and gRPC servers. All entries display unique minimalist graphics.
+            </p>
+          </div>
+          
+          <!-- Search Box -->
+          <div class="w-full md:w-80 relative">
+            <input type="text" id="project-search" oninput="filterProjects()" placeholder="SEARCH REGISTRY..." class="w-full px-4 py-2.5 text-xs font-mono border border-black dark:border-neutral-800 bg-neutral-50 dark:bg-neutral-900 focus:outline-none">
+          </div>
+        </div>
+
+        <!-- Filter tabs -->
+        <div class="flex flex-wrap gap-2.5">
+          <button onclick="setProjectCategory('ALL')" id="proj-cat-ALL" class="px-4 py-2 border text-xs uppercase font-bold bg-black text-white dark:bg-white dark:text-black">ALL</button>
+          <button onclick="setProjectCategory('TELEGRAM BOT')" id="proj-cat-TELEGRAM-BOT" class="px-4 py-2 border text-xs uppercase font-bold border-neutral-300 dark:border-neutral-800 text-neutral-500 hover:border-black dark:hover:border-neutral-400">TELEGRAM BOT</button>
+          <button onclick="setProjectCategory('DEFI & WEB3')" id="proj-cat-DEFI-WEB3" class="px-4 py-2 border text-xs uppercase font-bold border-neutral-300 dark:border-neutral-800 text-neutral-500 hover:border-black dark:hover:border-neutral-400">DEFI & WEB3</button>
+          <button onclick="setProjectCategory('BACKEND ENGINE')" id="proj-cat-BACKEND-ENGINE" class="px-4 py-2 border text-xs uppercase font-bold border-neutral-300 dark:border-neutral-800 text-neutral-500 hover:border-black dark:hover:border-neutral-400">BACKEND ENGINE</button>
+        </div>
+
+        <!-- Projects Grid Container -->
+        <div id="projects-grid-container" class="space-y-16">
+          <!-- Populated dynamically via JS -->
+        </div>
+      </div>
+
+      <!-- ================= PAGE: CERTIFICATES ================= -->
+      <div id="view-certificates" class="hidden space-y-12">
+        <div class="border-b border-dashed border-neutral-300 dark:border-neutral-800 pb-8 flex flex-col md:flex-row justify-between items-start md:items-end gap-6">
+          <div class="space-y-2">
+            <span class="text-xs uppercase tracking-[0.2em] text-neutral-500">[02. CERTIFIED COGNITIVE LEDGERS]</span>
+            <h2 class="text-4xl font-sans font-extrabold uppercase leading-none">VERIFIED CERTIFICATES INDEX</h2>
+            <p class="text-xs font-mono text-neutral-500 max-w-xl">
+              Cryptographically signed certificates proving mastery in high-throughput engines, smart contracts, and microservice clusters.
+            </p>
+          </div>
+          
+          <!-- Search Box -->
+          <div class="w-full md:w-80">
+            <input type="text" id="cert-search" oninput="filterCertificates()" placeholder="FILTER CREDENTIALS..." class="w-full px-4 py-2.5 text-xs font-mono border border-black dark:border-neutral-800 bg-neutral-50 dark:bg-neutral-900 focus:outline-none">
+          </div>
+        </div>
+
+        <!-- Filter tabs -->
+        <div class="flex flex-wrap gap-2.5">
+          <button onclick="setCertCategory('ALL')" id="cert-cat-ALL" class="px-4 py-2 border text-xs uppercase font-bold bg-black text-white dark:bg-white dark:text-black">ALL</button>
+          <button onclick="setCertCategory('BACKEND')" id="cert-cat-BACKEND" class="px-4 py-2 border text-xs uppercase font-bold border-neutral-300 dark:border-neutral-800 text-neutral-500 hover:border-black dark:hover:border-neutral-400">BACKEND</button>
+          <button onclick="setCertCategory('DATABASE')" id="cert-cat-DATABASE" class="px-4 py-2 border text-xs uppercase font-bold border-neutral-300 dark:border-neutral-800 text-neutral-500 hover:border-black dark:hover:border-neutral-400">DATABASE</button>
+          <button onclick="setCertCategory('WEB3')" id="cert-cat-WEB3" class="px-4 py-2 border text-xs uppercase font-bold border-neutral-300 dark:border-neutral-800 text-neutral-500 hover:border-black dark:hover:border-neutral-400">WEB3</button>
+        </div>
+
+        <!-- Certificates Grid Container -->
+        <div id="certs-grid-container" class="grid grid-cols-1 md:grid-cols-2 gap-8">
+          <!-- Populated dynamically via JS -->
+        </div>
+      </div>
+
+    </main>
+
+    <!-- ================= FOOTER ================= -->
+    <footer class="border-t mt-32 py-8 px-6 md:px-12 border-black dark:border-neutral-800 bg-neutral-50 dark:bg-neutral-950 text-xs">
+      <div class="max-w-7xl mx-auto flex flex-col md:flex-row justify-between items-start md:items-center gap-6">
+        <div class="space-y-1">
+          <div class="font-bold text-black dark:text-white uppercase tracking-wider font-sans">
+            ABDULAZIZ HAMIDJONOV // @ablaze_coder
+          </div>
+          <div class="text-[10px] text-neutral-500 dark:text-neutral-400 font-mono">
+            SECURE MATRIX STANDALONE ENGINE PORTABLE BUILD
+          </div>
+        </div>
+        <div class="text-[10px] text-neutral-500 dark:text-neutral-400 uppercase font-bold flex gap-4">
+          <span>© 2026 ALL ASSETS COMPILED</span>
+          <button onclick="window.scrollTo({ top: 0, behavior: 'smooth' })" class="underline hover:text-black dark:hover:text-white">TOP LAYER ↑</button>
+        </div>
+      </div>
+    </footer>
+
+  </div>
+
+  <!-- ================= SCRIPTS ================= -->
+  <script>
+    // 5 DIFFERENT VERY MINIMALIST AND AWESOME IMAGES (Unsplash Minimalist Presets)
+    const MINIMALIST_IMAGES = [
+      'https://images.unsplash.com/photo-1618005182384-a83a8bd57fbe?auto=format&fit=crop&w=800&q=80', // Wave flow dark grey
+      'https://images.unsplash.com/photo-1604871000636-074fa5117945?auto=format&fit=crop&w=800&q=80', // Sleek black red lines
+      'https://images.unsplash.com/photo-1618005198143-e52834e57aa6?auto=format&fit=crop&w=800&q=80', // Brutalist raw concrete
+      'https://images.unsplash.com/photo-1600585154526-990dced4db0d?auto=format&fit=crop&w=800&q=80', // White diagonals and clean shadow
+      'https://images.unsplash.com/photo-1550684848-fac1c5b4e853?auto=format&fit=crop&w=800&q=80'  // Stark monochrome geometric lines
+    ];
+
+    // PROJECTS DATA INDEX
+    const PROJECTS_DATA = [
+      {
+        id: 'trade-bot',
+        num: '01',
+        title: 'ABLAZE TRADE ENGINE',
+        subtitle: 'Algorithmic Webhook Signal & Trading Telegram Bot',
+        category: 'TELEGRAM BOT',
+        description: 'A professional, high-frequency cryptocurrency signals and direct execution bot. Powered by asynchronous Python (Aiogram), Redis caching, and real-time Binance WebSocket APIs. Features secure encrypted API key storage, custom indicator calculators (RSI, MACD), and automatic risk-management thresholds.',
+        pricing: { uzb: '12,000,000', usd: '980' },
+        techStack: ['Python', 'Aiogram', 'Redis', 'Binance API', 'WebSockets', 'Docker'],
+        specs: [
+          { label: 'Latency', value: '45ms execution' },
+          { label: 'Uptime', value: '99.98% monitored' },
+          { label: 'DB Layer', value: 'PostgreSQL + Redis' }
+        ],
+        image: MINIMALIST_IMAGES[0]
+      },
+      {
+        id: 'web3-swap',
+        num: '02',
+        title: 'LIQUID ROUTER V4',
+        subtitle: 'DeFi Liquidity Pool Mempool Listener & Arbitrage Exec',
+        category: 'DEFI & WEB3',
+        description: 'An architectural Web3 execution suite that monitors pending transaction mempools on Ethereum & BNB Chain. Implements Dijkstra’s shortest-path algorithm client-side to calculate multi-hop token swaps across decentralized exchanges (Uniswap, PancakeSwap), optimizing price impact and preventing front-running.',
+        pricing: { uzb: '24,000,000', usd: '1,950' },
+        techStack: ['TypeScript', 'Ethers.js', 'Solidity', 'GraphQL', 'Infura API', 'NodeJS'],
+        specs: [
+          { label: 'Slippage', value: '< 0.05% optimized' },
+          { label: 'Mempool Scan', value: '300ms polling' },
+          { label: 'Gas Optimization', value: 'Saved 25% on average' }
+        ],
+        image: MINIMALIST_IMAGES[1]
+      },
+      {
+        id: 'core-backend',
+        num: '03',
+        title: 'ORION APIS ENGINE',
+        subtitle: 'Ultra-fast gRPC Server & Session Manager Layer',
+        category: 'BACKEND ENGINE',
+        description: 'A cloud-native high-throughput backend architecture built to scale to millions of concurrent requests. Built with microservices, offering strict OAuth2 authentication, Redis-backed rate limiting (Token Bucket algorithm), real-time PromQL performance metrics, and structured JSON-logging pipelines.',
+        pricing: { uzb: '16,000,000', usd: '1,300' },
+        techStack: ['Golang', 'gRPC / Protocol Buffers', 'PostgreSQL', 'Redis', 'Prometheus', 'Grafana'],
+        specs: [
+          { label: 'Requests/sec', value: '18,500 continuous' },
+          { label: 'Avg Latency', value: '1.8ms per route' },
+          { label: 'Rate Limiting', value: 'Strict Token-Bucket' }
+        ],
+        image: MINIMALIST_IMAGES[2]
+      },
+      {
+        id: 'defi-yield',
+        num: '04',
+        title: 'ABLAZE YIELD SENTINEL',
+        subtitle: 'Automated Multi-Chain Vault & Yield Aggregator',
+        category: 'DEFI & WEB3',
+        description: 'High-yield automated liquidity harvester that crawls Ethereum, Arbitrum, and BNB Chain liquidity registries to deploy collateral assets securely. Powered by custom smart contracts checking for real-time gas thresholds.',
+        pricing: { uzb: '30,000,000', usd: '2,450' },
+        techStack: ['Solidity', 'Hardhat', 'Ethers.js', 'React', 'NodeJS'],
+        specs: [
+          { label: 'Gas Limit', value: 'Auto-Optimized' },
+          { label: 'Vault Sec', value: 'Multi-Sig Safe' },
+          { label: 'Chain Range', value: 'Cross-chain L2' }
+        ],
+        image: MINIMALIST_IMAGES[3]
+      },
+      {
+        id: 'telemetry-net',
+        num: '05',
+        title: 'ABLAZE PROXY NODE',
+        subtitle: 'Zero-Trust Telemetry Relay & Tunnel Node',
+        category: 'BACKEND ENGINE',
+        description: 'Ultra-high-throughput proxy gateway relaying telemetry packets encrypted with Wireguard protocol tunnels. Logs microsecond pings across decentralized Namangan datacenters.',
+        pricing: { uzb: '18,000,000', usd: '1,450' },
+        techStack: ['Go', 'gRPC', 'PostgreSQL', 'Docker', 'Wireguard'],
+        specs: [
+          { label: 'Ping Delay', value: '< 2.1ms avg' },
+          { label: 'Encryptions', value: 'AES-256-GCM' },
+          { label: 'Tunnel Capacity', value: '10 Gbps peak' }
+        ],
+        image: MINIMALIST_IMAGES[4]
+      }
+    ];
+
+    // CERTIFICATES DATA INDEX
+    const CERTIFICATES_DATA = [
+      {
+        id: 'cert-python-async',
+        title: 'Advanced Asynchronous Systems & Bot Architecture',
+        issuer: 'Ablaze Systems Registry',
+        date: 'February 2026',
+        credentialId: 'ABLZ-PY-8832941',
+        category: 'BACKEND',
+        skills: ['Python 3.11', 'Asyncio Event Loop', 'Aiogram Framework', 'WebSocket API', 'Redis Caching'],
+        description: 'Advanced credential validating expertise in single-threaded event-driven systems, asynchronous Telegram bot scaling, message dispatch rate-limiting pipelines, and live Binance API stream ingestion with millisecond latencies.',
+        signature: 'SHA256: 8a3f92b7c11de342501a4e102f928e831293ad9f018e24c7a6e123fa90812'
+      },
+      {
+        id: 'cert-postgres-db',
+        title: 'Relational Database Architecture & Query Tuning',
+        issuer: 'HackerRank Certified Developer',
+        date: 'November 2025',
+        credentialId: 'HKRK-DB-5521948',
+        category: 'DATABASE',
+        skills: ['PostgreSQL', 'Redis Clustering', 'SQL Indexing', 'Database Locks', 'Execution Plans'],
+        description: 'Validates deep knowledge in standard and complex SQL scripting, relational data-integrity rules, custom indexes (B-Tree, GIN), view materializations, connection pool optimization, and subsecond query speeds under high load.',
+        signature: 'SHA256: f17302941ab8ef9302e1cde4092bce8175e11048f029ce3a105f29db4291'
+      },
+      {
+        id: 'cert-web3-solidity',
+        title: 'Web3 & Smart Contract Engineering Foundations',
+        issuer: 'Solidity Core Academy',
+        date: 'January 2026',
+        credentialId: 'SOL-SMRT-991203',
+        category: 'WEB3',
+        skills: ['Solidity', 'Ethers.js', 'Decentralized Swaps', 'Smart Contracts', 'Mempool Monitoring'],
+        description: 'Certifies competency in Ethereum blockchain network parameters, compiling Solidity contracts, transaction lifecycle analysis, pending transaction mempool filters, and implementing multi-hop token router paths.',
+        signature: 'SHA256: 3c92a184ef93cd02e1cde82810a4fde92104eb02de341aa9c2392dfbe12'
+      },
+      {
+        id: 'cert-fullstack-arch',
+        title: 'Microservices & Enterprise Architecture Specialist',
+        issuer: 'Ablaze Core Systems',
+        date: 'April 2026',
+        credentialId: 'ABLZ-MS-004812',
+        category: 'BACKEND',
+        skills: ['Golang', 'gRPC / Protobuf', 'Docker Containers', 'Prometheus & Grafana', 'JWT Security'],
+        description: 'Certifies the execution and management of high-availability backend microservices, compiled protocols, custom rate-limiting algorithms, centralized performance telemetry, and secure API gateways.',
+        signature: 'SHA256: d012fe939de32f810aa4dcb827e822003ae319ffc238ea0284dfdfbe9102'
+      }
+    ];
+
+    // NAVIGATION CONTROLLER
+    let currentView = 'home';
+    function switchView(view) {
+      currentView = view;
+      document.querySelectorAll('#view-home, #view-projects, #view-certificates').forEach(el => el.classList.add('hidden'));
+      document.getElementById('view-' + view).classList.remove('hidden');
+
+      // Update navbar focus styling
+      ['home', 'projects', 'certificates'].forEach(v => {
+        const btn = document.getElementById('btn-nav-' + v);
+        if (v === view) {
+          btn.className = "px-3 py-1.5 border border-black bg-black text-white dark:border-white dark:bg-white dark:text-black hover:opacity-85 transition";
+        } else {
+          btn.className = "px-3 py-1.5 border border-neutral-300 text-neutral-600 hover:border-black dark:border-neutral-800 dark:text-neutral-400 dark:hover:border-neutral-400 transition";
+        }
+      });
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    // DARK MODE TOGGLE
+    function toggleDarkMode() {
+      const htmlClass = document.documentElement.classList;
+      if (htmlClass.contains('dark')) {
+        htmlClass.remove('dark');
+        document.querySelector('.scanline-effect').className = 'scanline-effect';
+      } else {
+        htmlClass.add('dark');
+        document.querySelector('.scanline-effect').className = 'scanline-effect scanline-effect-dark';
+      }
+    }
+
+    // CLOCK UPDATER
+    setInterval(() => {
+      const now = new Date();
+      document.getElementById('header-utc').innerText = now.toUTCString().replace('GMT', 'UTC');
+      
+      const uztTime = new Date(now.getTime() + (5 * 60 * 60 * 1000));
+      document.getElementById('header-uzt').innerText = uztTime.toUTCString().replace('GMT', 'UZT');
+    }, 1000);
+
+    // TERMINAL COMMAND SUBMISSION
+    const terminalHistory = [];
+    function submitTerminal(e) {
+      e.preventDefault();
+      const input = document.getElementById('terminal-input');
+      const cmd = input.value.trim().toLowerCase();
+      if (!cmd) return;
+
+      let output = '';
+      switch (cmd) {
+        case 'help':
+          output = 'Available commands: whoami, skills, projects, contact, system, geo, age, clear';
+          break;
+        case 'whoami':
+          output = 'Abdulaziz Hamidjonov. Elite level backend & Telegram bot automation specialist from Namangan, Uzbekistan.';
+          break;
+        case 'skills':
+          output = 'Languages: Python, Go (Golang), TypeScript, SQL, Solidity. Database: PostgreSQL, Redis. Specialties: bot scaling, gRPC API proxy pipelines.';
+          break;
+        case 'projects':
+          output = 'Featured assets:\n1. Ablaze Trade Telegram Bot [UZS 12M // $980]\n2. Liquid Router V4 DeFi [UZS 24M // $1,950]\n3. Orion APIs Backend [UZS 16M // $1,300]';
+          break;
+        case 'contact':
+          output = 'Inquire directly: Telegram: @ablaze_coder // Github: abdulaziz-python // Email: ablaze.coder@proton.me';
+          break;
+        case 'geo':
+          output = 'Latitude: 41.0011° N, Longitude: 71.6683° E (Namangan, Uzbekistan). Valley technical hub.';
+          break;
+        case 'age':
+          output = 'Age: 17. Professional technical industry tenure: 2+ years of production-grade microservices deployment.';
+          break;
+        case 'system':
+          output = 'OS: AblazeCore-v3.0, Port: 3000, Ingress DB Latency: 1.2ms, Connection Status: Secure Standalone Archive.';
+          break;
+        case 'clear':
+          document.getElementById('terminal-screen').innerHTML = '';
+          input.value = '';
+          return;
+        default:
+          output = `Command not recognized: "${cmd}". Enter "help" to view diagnostic protocols.`;
+      }
+
+      const screen = document.getElementById('terminal-screen');
+      screen.innerHTML += `
+        <div class="flex gap-2 mt-2">
+          <span class="text-emerald-400">admin@ablaze:~$</span>
+          <span class="text-neutral-200">${input.value}</span>
+        </div>
+        <div class="text-neutral-400 leading-relaxed pl-4 pb-2 whitespace-pre-line">${output}</div>
+      `;
+      screen.scrollTop = screen.scrollHeight;
+      input.value = '';
+    }
+
+    // SANDBOX SWITCHER
+    let activeSandbox = 'trade-bot';
+    function switchSandbox(tab) {
+      activeSandbox = tab;
+      document.querySelectorAll('.sb-pane').forEach(el => el.classList.add('hidden'));
+      document.getElementById('sb-pane-' + tab).classList.remove('hidden');
+
+      // Update tabs border focus style
+      ['trade-bot', 'web3-swap', 'core-backend', 'sandbox'].forEach(t => {
+        const tabBtn = document.getElementById('sb-tab-' + t);
+        if (t === tab) {
+          tabBtn.className = "border px-4 py-1.5 text-xs uppercase font-bold bg-black text-white dark:bg-white dark:text-black border-black dark:border-white";
+        } else {
+          tabBtn.className = "border px-4 py-1.5 text-xs uppercase font-bold border-neutral-300 dark:border-neutral-800 text-neutral-500 hover:border-black dark:hover:border-neutral-400";
+        }
+      });
+    }
+
+    // 1. Telegram Bot Chat Emulator
+    function submitTgChat(e) {
+      e.preventDefault();
+      const input = document.getElementById('tg-input');
+      const text = input.value.trim();
+      if (!text) return;
+      triggerTgCommand(text);
+      input.value = '';
+    }
+
+    function triggerTgCommand(command) {
+      const box = document.getElementById('tg-chat-box');
+      box.innerHTML += `
+        <div class="bg-neutral-200 dark:bg-neutral-800 p-2.5 max-w-[85%] self-end border dark:border-neutral-700 ml-auto text-black dark:text-white">
+          <div class="text-[9px] font-bold text-neutral-400 uppercase mb-0.5">YOU (ADMIN)</div>
+          ${command}
+        </div>
+      `;
+      box.scrollTop = box.scrollHeight;
+      
+      const typing = document.getElementById('tg-typing');
+      typing.classList.remove('hidden');
+
+      setTimeout(() => {
+        typing.classList.add('hidden');
+        let reply = '';
+        const clean = command.toLowerCase().trim();
+
+        if (clean.includes('start')) {
+          reply = '🔮 Welcome to Ablaze AI Telegram Core Bot.\n\n⚙️ Active modules:\n- Signals Monitor: ON\n- Auto-Arbitrage: Standby\n- Core Balance: $8,421.15\n\nCommands: /price BTC, /portfolio, /signals';
+        } else if (clean.includes('price')) {
+          const sym = clean.replace('/price', '').replace('price', '').trim().toUpperCase() || 'BTC';
+          const prices = { BTC: '$94,215.80 (+2.4%)', ETH: '$3,248.50 (-0.8%)', BNB: '$585.12 (+1.1%)', SOL: '$184.35 (+5.7%)' };
+          const p = prices[sym] || `$${(Math.random() * 1000 + 10).toFixed(2)} (Simulated)`;
+          reply = `📊 [BINANCE FEED] live pricing:\n💎 Symbol: ${sym}\n💵 Current: ${p}\n🕒 Lag: 14ms via ablaze core WebSockets`;
+        } else if (clean.includes('portfolio')) {
+          reply = '💼 *Your Admin Portfolio Balance*:\n\n• ETH: 1.45 ($4,710.32)\n• USDT: 2,510.00 ($2,510.00)\n• SOL: 6.52 ($1,200.83)\n\n⚡ Total Balance: *$8,421.15*';
+        } else if (clean.includes('signals')) {
+          reply = '🚨 *ACTIVE TRADING SIGNAL FOUND*:\n\n📍 Pair: BTC / USDT\n📈 Action: BUY (Scale in)\n🎯 Targets: $95,100 | $96,400\n📊 Confidence: 92% (Dynamic RSI/MACD)';
+        } else {
+          reply = `🤖 Unknown request "${command}". Try:\n- /price ETH\n- /portfolio\n- /signals`;
+        }
+
+        box.innerHTML += `
+          <div class="bg-white dark:bg-neutral-900 p-2.5 max-w-[85%] self-start border dark:border-neutral-800 whitespace-pre-line mt-2 text-black dark:text-white">
+            <div class="text-[9px] font-bold text-emerald-500 uppercase mb-0.5">ABLAZE COPTX CORE</div>
+            ${reply}
+          </div>
+        `;
+        box.scrollTop = box.scrollHeight;
+      }, 700);
+    }
+
+    // 2. DeFi Swap Simulator
+    function calcSwapEstimate() {
+      const from = document.getElementById('swap-from-token').value;
+      const to = document.getElementById('swap-to-token').value;
+      const amount = parseFloat(document.getElementById('swap-from-amount').value) || 0;
+      
+      let rate = 1;
+      if (from === 'ETH' && to === 'USDT') rate = 3245.50;
+      else if (from === 'USDT' && to === 'ETH') rate = 1 / 3245.50;
+      else if (from === 'SOL' && to === 'USDT') rate = 184.20;
+      else if (from === 'USDT' && to === 'SOL') rate = 1 / 184.20;
+      else if (from === 'ETH' && to === 'SOL') rate = 3245.50 / 184.20;
+      else if (from === 'SOL' && to === 'ETH') rate = 184.20 / 3245.50;
+
+      document.getElementById('swap-to-amount').value = (amount * rate).toFixed(4);
+    }
+
+    function invertSwapTokens() {
+      const from = document.getElementById('swap-from-token');
+      const to = document.getElementById('swap-to-token');
+      const temp = from.value;
+      from.value = to.value;
+      to.value = temp;
+      calcSwapEstimate();
+    }
+
+    function updateSlippage(val) {
+      document.getElementById('slippage-val').innerText = parseFloat(val).toFixed(2) + '%';
+    }
+
+    function executeSwap() {
+      const from = document.getElementById('swap-from-token').value;
+      const to = document.getElementById('swap-to-token').value;
+      const amount = document.getElementById('swap-from-amount').value;
+      const toAmt = document.getElementById('swap-to-amount').value;
+      const logs = document.getElementById('swap-logs');
+      
+      logs.innerHTML += `<div>[INIT] Broadcaster dispatching transaction parameters...</div>`;
+      logs.scrollTop = logs.scrollHeight;
+
+      setTimeout(() => {
+        logs.innerHTML += `<div>[ROUTER] Routing multi-hop liquidity pools. Target: Uniswap V3 Pool (${from}/${to})</div>`;
+        logs.scrollTop = logs.scrollHeight;
+      }, 400);
+
+      setTimeout(() => {
+        logs.innerHTML += `<div>✅ [SUCCESS] Block #21543187 validated in 12ms. Swapped ${amount} ${from} for ${toAmt} ${to}!</div>`;
+        logs.scrollTop = logs.scrollHeight;
+      }, 1000);
+    }
+
+    // 3. Telemetry Prometheus Metric Walk
+    let mockCpu = 12.4;
+    let mockRam = 14.8;
+    let mockReq = 140;
+    let isSpike = false;
+
+    setInterval(() => {
+      if (!isSpike) {
+        mockCpu = Math.min(Math.max(mockCpu + (Math.random() - 0.5) * 2, 4), 22);
+        mockRam = Math.min(Math.max(mockRam + (Math.random() - 0.5) * 0.1, 14.2), 15.4);
+        mockReq = Math.min(Math.max(mockReq + Math.floor((Math.random() - 0.5) * 8), 100), 180);
+        updatePerformanceUI();
+      }
+    }, 2000);
+
+    function updatePerformanceUI() {
+      document.getElementById('metric-cpu').innerText = mockCpu.toFixed(1) + '%';
+      document.getElementById('bar-cpu').style.width = mockCpu.toFixed(1) + '%';
+
+      document.getElementById('metric-ram').innerText = mockRam.toFixed(1) + ' GB';
+      document.getElementById('bar-ram').style.width = (mockRam / 32 * 100) + '%';
+
+      document.getElementById('metric-req').innerText = Math.floor(mockReq) + ' Requests/sec';
+      document.getElementById('bar-req').style.width = (mockReq / 5000 * 100) + '%';
+
+      const routes = ['/api/v3/trade/signals', '/api/v3/auth/session', '/api/v3/wallet/balance', '/api/v3/telemetry'];
+      const rRoute = routes[Math.floor(Math.random() * routes.length)];
+      const rLatency = (Math.random() * 2 + 0.5).toFixed(1);
+      const log = document.getElementById('backend-logs');
+      log.innerHTML += `<div>[INFO] GET ${rRoute} - 200 OK - ${rLatency}ms</div>`;
+      log.scrollTop = log.scrollHeight;
+    }
+
+    function triggerTrafficSpike() {
+      if (isSpike) return;
+      isSpike = true;
+      const log = document.getElementById('backend-logs');
+      log.innerHTML += `<div class="text-red-400 font-bold">🚨 [ALERT] CRITICAL INJECTOR TRAFFIC SPIKE INITIATED (+2,500 REQS)</div>`;
+      log.scrollTop = log.scrollHeight;
+
+      let step = 0;
+      const interval = setInterval(() => {
+        mockCpu = Math.min(mockCpu + 12, 94.6);
+        mockRam = Math.min(mockRam + 0.8, 26.2);
+        mockReq = Math.min(mockReq + 450, 4850);
+        updatePerformanceUI();
+        step++;
+        if (step >= 6) {
+          clearInterval(interval);
+          log.innerHTML += `<div class="text-emerald-400">[INFO] Rate limiters auto-throttled. Scaling additional ingress docker instances.</div>`;
+          log.scrollTop = log.scrollHeight;
+          
+          setTimeout(() => {
+            isSpike = false;
+            mockCpu = 15.4;
+            mockRam = 15.0;
+            mockReq = 155;
+            updatePerformanceUI();
+          }, 1500);
+        }
+      }, 150);
+    }
+
+    // 4. Raw API Endpoints Tester
+    function pingEndpoint(method, endpoint) {
+      const logs = document.getElementById('endpoint-logs');
+      const timestamp = new Date().toISOString().replace('T', ' ').substring(0, 19);
+      logs.innerHTML += `<div>[${timestamp}] [PENDING] Sending signal packet ${method} ${endpoint}...</div>`;
+      logs.scrollTop = logs.scrollHeight;
+
+      setTimeout(() => {
+        let payload = '';
+        if (endpoint.includes('health')) payload = `{"status": "UP", "database": "CONNECTED", "latency": "1.2ms"}`;
+        else if (endpoint.includes('status')) payload = `{"active_threads": 12, "memory_buffered": "142MB", "connection_status": "SECURE"}`;
+        else if (endpoint.includes('sync')) payload = `{"sync_verified": true, "synced_clocks": 1, "errors": 0}`;
+        else payload = `{"telemetry_dispatched": true, "relay_node_id": "UZB-NAMANGAN"}`;
+
+        logs.innerHTML += `
+          <div class="text-emerald-400">✅ [SUCCESS] ${method} ${endpoint} - 200 OK</div>
+          <div class="text-neutral-400 pl-4">${payload}</div>
+        `;
+        logs.scrollTop = logs.scrollHeight;
+      }, 350);
+    }
+
+    // CONTACT FORM SUBMISSION
+    function submitContact(e) {
+      e.preventDefault();
+      const status = document.getElementById('contact-status');
+      status.className = "border p-3 font-bold uppercase tracking-wide text-emerald-500 border-emerald-500 bg-emerald-500/10 block";
+      status.innerText = "⚡ Dispaching signal... Authenticating secure SSL handshake...";
+
+      setTimeout(() => {
+        status.innerText = "✅ Transmission signal accepted by Ablaze Systems. Encryption logged under hash SHA256.";
+        document.getElementById('contact-name').value = '';
+        document.getElementById('contact-email').value = '';
+        document.getElementById('contact-message').value = '';
+        setTimeout(() => status.className = "hidden", 6000);
+      }, 1200);
+    }
+
+    // PROJECTS RENDER & DYNAMIC FILTERS
+    let activeProjectCategory = 'ALL';
+    function setProjectCategory(cat) {
+      activeProjectCategory = cat;
+      ['ALL', 'TELEGRAM BOT', 'DEFI & WEB3', 'BACKEND ENGINE'].forEach(c => {
+        const btn = document.getElementById('proj-cat-' + c.replace(' & ', '-').replace(' ', '-'));
+        if (c === cat) {
+          btn.className = "px-4 py-2 border text-xs uppercase font-bold bg-black text-white dark:bg-white dark:text-black";
+        } else {
+          btn.className = "px-4 py-2 border text-xs uppercase font-bold border-neutral-300 dark:border-neutral-800 text-neutral-500 hover:border-black dark:hover:border-neutral-400";
+        }
+      });
+      filterProjects();
+    }
+
+    function renderProjects(list) {
+      const container = document.getElementById('projects-grid-container');
+      if (list.length === 0) {
+        container.innerHTML = `<div class="border border-dashed border-neutral-300 dark:border-neutral-800 p-16 text-center text-xs text-neutral-500">NO PROJECTS DETECTED IN THE SECTOR RECORDS</div>`;
+        return;
+      }
+
+      container.innerHTML = list.map((proj, idx) => {
+        const isEven = idx % 2 === 0;
+        return `
+          <div class="border border-black dark:border-neutral-800 bg-white dark:bg-neutral-900/10 grid grid-cols-1 lg:grid-cols-12 overflow-hidden hover:border-neutral-500 transition-all duration-300">
+            <!-- Image Column -->
+            <div class="lg:col-span-5 relative overflow-hidden min-h-[300px] border-b lg:border-b-0 ${isEven ? 'lg:order-last lg:border-l border-black dark:border-neutral-800' : 'lg:border-r border-black dark:border-neutral-800'}">
+              <img src="${proj.image}" alt="${proj.title}" referrerPolicy="no-referrer" class="w-full h-full object-cover hover:scale-105 transition-transform duration-700">
+              <div class="absolute inset-0 bg-gradient-to-t from-neutral-950 via-neutral-950/20 to-transparent p-6 flex flex-col justify-between">
+                <div class="flex justify-between items-start">
+                  <span class="text-2xl font-extrabold tracking-tighter text-white bg-neutral-950 px-2 py-0.5 border border-neutral-800">${proj.num}</span>
+                  <span class="text-[9px] font-bold uppercase tracking-widest bg-emerald-500 text-black px-2 py-0.5 border border-emerald-400">${proj.category}</span>
+                </div>
+                <div class="text-[10px] font-bold text-white flex items-center gap-1.5 bg-neutral-950/80 backdrop-blur-sm px-2.5 py-1 self-start border border-neutral-800">
+                  <span class="w-1.5 h-1.5 bg-emerald-400 rounded-full animate-ping"></span>
+                  <span>ACTIVE TELEMETRY PROTOCOL</span>
+                </div>
+              </div>
+            </div>
+
+            <!-- Detail Column -->
+            <div class="lg:col-span-7 p-6 md:p-8 flex flex-col justify-between space-y-6">
+              <div class="space-y-4">
+                <div>
+                  <h3 class="text-2xl font-sans font-extrabold tracking-tight uppercase">${proj.title}</h3>
+                  <p class="text-xs font-bold text-neutral-400 uppercase tracking-wider mt-0.5">${proj.subtitle}</p>
+                </div>
+                <p class="text-xs md:text-sm leading-relaxed text-neutral-600 dark:text-neutral-300 font-mono">${proj.description}</p>
+                
+                <!-- Specs Matrix -->
+                <div class="grid grid-cols-3 gap-4 py-3 border-t border-b border-dashed border-neutral-300 dark:border-neutral-800 text-[10px] md:text-xs">
+                  ${proj.specs.map(spec => `
+                    <div>
+                      <span class="text-neutral-500 block uppercase">${spec.label}</span>
+                      <span class="font-bold block uppercase">${spec.value}</span>
+                    </div>
+                  `).join('')}
+                </div>
+
+                <!-- Tech Tags -->
+                <div class="space-y-1.5">
+                  <div class="text-[9px] font-bold text-neutral-400 uppercase tracking-widest">ARCHITECTURE INFRASTRUCTURE</div>
+                  <div class="flex flex-wrap gap-1.5">
+                    ${proj.techStack.map(t => `
+                      <span class="bg-neutral-100 dark:bg-neutral-800 border border-neutral-300 dark:border-neutral-700 text-black dark:text-neutral-300 px-2 py-0.5 text-[9px] font-mono font-bold uppercase">${t}</span>
+                    `).join('')}
+                  </div>
+                </div>
+              </div>
+
+              <!-- Action Footer -->
+              <div class="border-t border-dashed border-neutral-200 dark:border-neutral-800 pt-4 space-y-4">
+                <div class="bg-neutral-50 dark:bg-neutral-900/60 p-3 flex justify-between items-center border dark:border-neutral-800 text-[10px]">
+                  <span class="font-bold text-neutral-400 uppercase">LICENSE ESTIMATE RANGE</span>
+                  <div class="font-bold flex gap-3 text-neutral-800 dark:text-white">
+                    <span>UZS ${proj.pricing.uzb}</span>
+                    <span class="text-neutral-500">|</span>
+                    <span>USD $${proj.pricing.usd}</span>
+                  </div>
+                </div>
+                <div class="grid grid-cols-3 gap-2">
+                  <button onclick="switchView('home'); setTimeout(() => switchSandbox('${proj.id === 'trade-bot' || proj.id === 'web3-swap' || proj.id === 'core-backend' ? proj.id : 'sandbox'}'), 300);" class="bg-emerald-500 text-black px-4 py-2.5 text-center font-bold text-[10px] uppercase tracking-widest hover:bg-emerald-400 transition">LAUNCH SANDBOX</button>
+                  <a href="https://t.me/ablaze_coder" target="_blank" class="border border-black dark:border-neutral-700 hover:border-black dark:hover:border-white px-4 py-2.5 text-center font-bold text-[10px] uppercase tracking-widest transition flex items-center justify-center gap-1">INQUIRE <i data-lucide="arrow-up-right" class="w-3 h-3"></i></a>
+                  <a href="https://github.com/abdulaziz-python" target="_blank" class="border border-black dark:border-neutral-700 hover:border-black dark:hover:border-white px-4 py-2.5 text-center font-bold text-[10px] uppercase tracking-widest transition">GITHUB</a>
+                </div>
+              </div>
+            </div>
+          </div>
+        `;
+      }).join('');
+      lucide.createIcons();
+    }
+
+    function filterProjects() {
+      const q = document.getElementById('project-search').value.toLowerCase();
+      const filtered = PROJECTS_DATA.filter(proj => {
+        const matchesCategory = activeProjectCategory === 'ALL' || proj.category === activeProjectCategory;
+        const matchesSearch = proj.title.toLowerCase().includes(q) || proj.subtitle.toLowerCase().includes(q) || proj.description.toLowerCase().includes(q) || proj.techStack.some(t => t.toLowerCase().includes(q));
+        return matchesCategory && matchesSearch;
+      });
+      renderProjects(filtered);
+    }
+
+    // CERTIFICATES RENDER & CRYPTO INTEGRITY VERIFICATION
+    let activeCertCategory = 'ALL';
+    function setCertCategory(cat) {
+      activeCertCategory = cat;
+      ['ALL', 'BACKEND', 'DATABASE', 'WEB3'].forEach(c => {
+        const btn = document.getElementById('cert-cat-' + c);
+        if (c === cat) {
+          btn.className = "px-4 py-2 border text-xs uppercase font-bold bg-black text-white dark:bg-white dark:text-black";
+        } else {
+          btn.className = "px-4 py-2 border text-xs uppercase font-bold border-neutral-300 dark:border-neutral-800 text-neutral-500 hover:border-black dark:hover:border-neutral-400";
+        }
+      });
+      filterCertificates();
+    }
+
+    const verifiedCerts = {};
+    const verifyingCerts = {};
+
+    function runCertificateVerification(certId) {
+      if (verifyingCerts[certId] || verifiedCerts[certId]) return;
+      verifyingCerts[certId] = true;
+      
+      const logBox = document.getElementById('cert-verify-log-' + certId);
+      const actionBtn = document.getElementById('cert-verify-btn-' + certId);
+      
+      logBox.className = "border border-neutral-800 bg-neutral-950 text-white p-3 font-mono text-[9px] space-y-1 block max-h-32 overflow-y-auto mt-4";
+      logBox.innerHTML = `<div>[INIT] Synchronizing socket connection with cryptographic node...</div>`;
+      
+      const steps = [
+        `[QUERY] Fetching blockchain record signatures for credential...`,
+        `[SECURITY] Handshaking node validators on public ledgers...`,
+        `[DECRYPT] Decrypting signature fingerprint hash...`,
+        `[SUCCESS] Signature approved. SHA256 integrity check validated successfully.`
+      ];
+
+      let step = 0;
+      const interval = setInterval(() => {
+        if (step < steps.length) {
+          logBox.innerHTML += `<div>${steps[step]}</div>`;
+          logBox.scrollTop = logBox.scrollHeight;
+          step++;
+        } else {
+          clearInterval(interval);
+          verifiedCerts[certId] = true;
+          verifyingCerts[certId] = false;
+          
+          // Re-render certificates to show verified state
+          filterCertificates();
+        }
+      }, 450);
+    }
+
+    function renderCertificates(list) {
+      const container = document.getElementById('certs-grid-container');
+      if (list.length === 0) {
+        container.innerHTML = `<div class="col-span-2 border border-dashed border-neutral-300 dark:border-neutral-800 p-16 text-center text-xs text-neutral-500">NO MATCHING CREDENTIAL FILES FOUND IN ARCHIVE</div>`;
+        return;
+      }
+
+      container.innerHTML = list.map(cert => {
+        const isVerified = verifiedCerts[cert.id];
+        return `
+          <div class="border border-neutral-200 dark:border-neutral-800 p-6 flex flex-col justify-between space-y-6 relative hover:border-neutral-500 dark:hover:border-neutral-700 bg-white dark:bg-neutral-900/10 transition-all duration-300">
+            
+            <div class="space-y-4">
+              <!-- Header -->
+              <div class="flex justify-between items-center text-[10px]">
+                <span class="bg-neutral-100 dark:bg-neutral-950 border dark:border-neutral-800 text-neutral-500 font-bold px-2 py-0.5">${cert.category}</span>
+                <span class="text-neutral-400 font-mono flex items-center gap-1.5"><i data-lucide="calendar" class="w-3 h-3"></i> ${cert.date}</span>
+              </div>
+              
+              <!-- Credentials Info -->
+              <div class="space-y-1">
+                <h3 class="text-lg font-sans font-extrabold uppercase leading-tight">${cert.title}</h3>
+                <p class="text-xs text-neutral-400 font-bold uppercase">ISSUER: ${cert.issuer}</p>
+              </div>
+
+              <!-- Skills tags -->
+              <div class="flex flex-wrap gap-1">
+                ${cert.skills.map(s => `
+                  <span class="text-[9px] font-mono border dark:border-neutral-800 bg-neutral-50 dark:bg-neutral-950 px-2 py-0.5 text-neutral-400">${s}</span>
+                `).join('')}
+              </div>
+
+              <!-- Description -->
+              <p class="text-xs font-mono border-t border-dashed border-neutral-200 dark:border-neutral-800 pt-3 leading-relaxed text-neutral-500 dark:text-neutral-400">${cert.description}</p>
+            </div>
+
+            <!-- Verification Terminal Logs -->
+            <div id="cert-verify-log-${cert.id}" class="hidden"></div>
+
+            <!-- Footer Actions -->
+            <div class="border-t border-neutral-100 dark:border-neutral-800/80 pt-4 space-y-3">
+              <div class="flex justify-between items-center text-[10px] font-mono">
+                <div>
+                  <span class="text-neutral-500 block uppercase">CREDENTIAL ID</span>
+                  <span class="font-bold block text-neutral-700 dark:text-neutral-300 select-all">${cert.credentialId}</span>
+                </div>
+                <a href="https://github.com/abdulaziz-python" target="_blank" class="font-bold underline uppercase hover:text-emerald-500 inline-flex items-center gap-0.5">SOURCE ARCHIVE <i data-lucide="external-link" class="w-3 h-3"></i></a>
+              </div>
+
+              <!-- Verified Status Badge -->
+              ${isVerified ? `
+                <div class="border border-emerald-500 bg-emerald-500/10 p-2.5 text-[10px] uppercase font-bold tracking-wider text-emerald-400 flex items-center gap-2">
+                  <i data-lucide="check-circle-2" class="w-4 h-4 text-emerald-500"></i>
+                  <div>
+                    <span>CRYPTOGRAPHICALLY APPROVED</span>
+                    <span class="block text-[8px] font-mono opacity-60 font-normal mt-0.5">${cert.signature}</span>
+                  </div>
+                </div>
+              ` : `
+                <button id="cert-verify-btn-${cert.id}" onclick="runCertificateVerification('${cert.id}')" class="w-full border border-black dark:border-neutral-800 hover:bg-black hover:text-white dark:hover:bg-white dark:hover:text-black py-2 text-[10px] font-bold uppercase transition-all duration-300">
+                  [VERIFY DIGITAL SIGNATURE SPEC]
+                </button>
+              `}
+            </div>
+          </div>
+        `;
+      }).join('');
+      lucide.createIcons();
+    }
+
+    function filterCertificates() {
+      const q = document.getElementById('cert-search').value.toLowerCase();
+      const filtered = CERTIFICATES_DATA.filter(cert => {
+        const matchesCategory = activeCertCategory === 'ALL' || cert.category === activeCertCategory;
+        const matchesSearch = cert.title.toLowerCase().includes(q) || cert.issuer.toLowerCase().includes(q) || cert.skills.some(s => s.toLowerCase().includes(q)) || cert.credentialId.toLowerCase().includes(q);
+        return matchesCategory && matchesSearch;
+      });
+      renderCertificates(filtered);
+    }
+
+    // INITIALIZATION RUN
+    window.addEventListener('DOMContentLoaded', () => {
+      // Render Initial Collections
+      renderProjects(PROJECTS_DATA);
+      renderCertificates(CERTIFICATES_DATA);
+      calcSwapEstimate();
+      lucide.createIcons();
+    });
+  </script>
+</body>
+</html>

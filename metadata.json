@@ -1,0 +1,6 @@
+{
+  "name": "Abdulaziz Hamidjonov Portfolio",
+  "description": "Interactive, type-driven brutalist portfolio website for Abdulaziz Hamidjonov (@ablaze_coder), developer from Uzbekistan.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
